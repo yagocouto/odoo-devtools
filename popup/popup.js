@@ -42,12 +42,15 @@ async function init() {
     statusEl.textContent = 'Abra uma instância Odoo para usar a extensão.';
   } else {
     const response = await sendToActiveTab({ type: 'GET_DEBUG_MODE' });
-    if (response) {
+    if (response && response.odooDetected) {
       statusEl.textContent = `Modo debug: ${response.mode || 'desativado'}`;
       updateDebugButtons(response.mode || null);
     } else {
       statusEl.textContent = 'Odoo não detectado nesta aba (ou página ainda carregando).';
       updateDebugButtons(null);
+      document.getElementById('btn-debug-on').disabled = true;
+      document.getElementById('btn-debug-assets').disabled = true;
+      document.getElementById('btn-open-panel').disabled = true;
     }
   }
 

@@ -699,14 +699,22 @@
    * -------------------------------------------------------- */
 
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.type === 'GET_DEBUG_MODE') {
+      sendResponse({ odooDetected, mode: odooDetected ? getCurrentDebugMode() : null });
+      return true;
+    }
+
+    // Demais ações só fazem sentido (e só devem agir) em páginas Odoo
+    // confirmadas - evita que a extensão altere URL ou abra o painel
+    // em sites que não são clientes Odoo.
+    if (!odooDetected) return true;
+
     if (message.type === 'COMMAND') {
       handleCommand(message.command);
     } else if (message.type === 'APPLY_DEBUG') {
       applyDebugMode(message.mode);
     } else if (message.type === 'TOGGLE_PANEL') {
       togglePanel();
-    } else if (message.type === 'GET_DEBUG_MODE') {
-      sendResponse({ mode: getCurrentDebugMode() });
     }
     return true;
   });
