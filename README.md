@@ -4,6 +4,8 @@ Extensão Manifest V3, **somente leitura**, para inspeção, produtividade e
 diagnóstico em instâncias Odoo 19 Enterprise. Voltada para desenvolvedores,
 analistas de sistemas, suporte técnico, consultores funcionais e key users.
 
+<img width="380" height="444" alt="Painel Odoo 19 DevTools em dark mode" src="https://github.com/user-attachments/assets/574cf597-81c9-4254-9816-728537745965" />
+
 ## Instalação (modo desenvolvedor)
 
 1. Acesse `chrome://extensions`.
@@ -13,21 +15,86 @@ analistas de sistemas, suporte técnico, consultores funcionais e key users.
 5. Abra qualquer instância Odoo 19 — o botão flutuante ⚙ aparecerá no
    canto inferior direito da tela.
 
+## Funcionalidades
 
-| Aba | Descrição resumida |
-| --- | --- |
-| **[Debug](ca://s?q=Explicar_funcionalidade_Debug)** | Ativa ou remove o modo de depuração e assets para análise técnica rápida. |
-| **[View](ca://s?q=Explicar_funcionalidade_View)** | Inspeciona e copia informações de views, módulos e hierarquias de formulários. |
-| **[Registro](ca://s?q=Explicar_funcionalidade_Registro)** | Exibe metadados completos de registros, regras e contexto de execução. |
-| **[Network](ca://s?q=Explicar_funcionalidade_Network)** | Monitora requisições RPC, payloads e respostas para diagnóstico de API. |
-| **[Performance](ca://s?q=Explicar_funcionalidade_Performance)** | Mede tempos de carregamento e desempenho de páginas e chamadas RPC. |
-| **[Favoritos](ca://s?q=Explicar_funcionalidade_Favoritos)** | Permite salvar e gerenciar views, menus e registros favoritos. |
-| **[Ferramentas](ca://s?q=Explicar_funcionalidade_Ferramentas)** | Gera seletores XPath e exporta dados da tela em JSON, TXT ou Markdown. |
-| **[Config](ca://s?q=Explicar_funcionalidade_Config)** | Ajusta tema, histórico de requests e atalhos de inspeção. |
-<img width="428" height="585" alt="odoo-devtools-view" src="https://github.com/user-attachments/assets/0c2e9580-5b4f-42fc-8f15-3bff26b84425" />
-<img width="660" height="781" alt="odoo-devtools-registro" src="https://github.com/user-attachments/assets/f30eb265-ee85-4b0e-9568-46e4ad87430d" />
-<img width="684" height="522" alt="odoo-devtools-copy" src="https://github.com/user-attachments/assets/9928b9a3-bb97-4c82-b13f-00b1fce26d1a" />
+O painel flutuante é dividido em abas. Clique no ⚙ para abrir/fechar; o
+painel pode ser arrastado, redimensionado e recolhido.
 
+### Debug
+
+Ativa ou remove o modo de depuração (`?debug=1`) e o modo de depuração com
+assets, direto pela URL — sem precisar navegar até Configurações Técnicas.
+
+<img width="380" height="444" alt="Aba Debug" src="https://github.com/user-attachments/assets/d0b6471f-92b4-4be3-bb86-69d996171906" />
+
+### View
+
+Inspeciona a view atualmente renderizada: View ID, XML ID, módulo, tipo,
+modelo e a lista completa de views que herdam/estendem a mesma view (com
+prioridade de cada herança). Cada informação pode ser copiada com um clique.
+
+<img width="380" height="444" alt="Aba View" src="https://github.com/user-attachments/assets/9e84608c-d41a-404e-b074-0013faf47892" />
+
+### Registro
+
+Mostra os metadados completos do registro atual: modelo, ID, display name,
+XML ID, usuário e data de criação/edição, contexto ativo (`context`) e as
+**record rules** que se aplicam ao modelo — útil para entender por que um
+registro está (ou não está) visível para um usuário.
+
+<img width="380" height="444" alt="Aba Registro" src="https://github.com/user-attachments/assets/0ab4c13e-e2ce-47c7-8b00-7dc724d29b1f" />
+
+### Network
+
+Captura automaticamente as chamadas RPC (`call_kw`) feitas pela página,
+com status, tempo de resposta, URL, payload e response formatados —
+equivalente a um DevTools de rede filtrado só para o essencial do Odoo.
+
+<img width="380" height="444" alt="Aba Network" src="https://github.com/user-attachments/assets/bc4e95eb-7296-4939-b516-356da07b1eb1" />
+
+### Performance
+
+Resume o tempo de carregamento da página, quantidade de requests, tempo
+total e médio de RPC, e identifica a requisição mais lenta e mais rápida
+do carregamento atual.
+
+<img width="380" height="444" alt="Aba Performance" src="https://github.com/user-attachments/assets/8608b0b7-5c47-459c-91eb-8d57b60de8a3" />
+
+### Favoritos
+
+Salva views, modelos, menus e registros para acesso rápido depois —
+persistido localmente, sobrevive a reload de página e navegação.
+
+<img width="380" height="444" alt="Aba Favoritos" src="https://github.com/user-attachments/assets/93a55da7-b892-4ea4-9705-4961acb33f18" />
+
+### Ferramentas
+
+Gerador de seletor XPath por tipo de elemento (basta escolher o tipo e
+clicar na tela) e exportador da tela atual em JSON, TXT ou Markdown.
+
+<img width="380" height="444" alt="Aba Ferramentas" src="https://github.com/user-attachments/assets/4d9122c3-9bab-48f8-ad0e-90b044a0f305" />
+
+### Config
+
+Tema (claro/escuro), limite de requests mantidos no histórico de rede,
+auto-limpeza de histórico e referência ao atalho de teclado disponível.
+
+<img width="380" height="444" alt="Aba Config" src="https://github.com/user-attachments/assets/de6cb8d4-dfa2-4f5a-8a2c-bad684989295" />
+
+### Inspeção de campo (Alt+clique)
+
+Com o painel aberto, segure **Alt** e clique em qualquer campo da tela
+para ver seu detalhamento técnico completo: nome técnico, modelo, tipo,
+widget, campo relacionado, se é computado, readonly, required, se tem
+`store`, domínio e contexto — com botão de cópia rápida para cada valor.
+
+<img width="330" height="376" alt="Popup de inspeção de campo com Alt+clique" src="https://github.com/user-attachments/assets/4bd4bcdb-9395-4d53-aa5c-7eca99c59cad" />
+
+> **Importante:** para que o Alt+clique traga o nome técnico e os demais
+> detalhes do campo, primeiro abra o painel, vá até a aba **View** e
+> clique em **Inspecionar View Atual** uma vez. Isso carrega o contexto
+> do modelo ativo; sem esse passo, o popup aparece com
+> "(campo sem nome técnico)" e não consegue identificar o modelo.
 
 ## Arquitetura
 
@@ -67,15 +134,15 @@ arquivos são concatenados pelo próprio Chrome na ordem declarada em
 ## Atalhos de teclado
 
 | Atalho         | Ação                                   |
-|----------------|----------------------------------------|
-| `Alt+clique`   | para inspeção de campo em tela         |
-
-
-No painel de **Configurações**, a interface exibe somente a ação
-`Alt+clique` para inspeção de campo em tela.
+|----------------|-----------------------------------------|
+| `Alt+clique`   | Inspecionar campo em tela (ver seção acima) |
 
 ## Limitações conhecidas
 
+- **Alt+clique sem contexto de view**: o nome técnico e os detalhes do
+  campo só ficam disponíveis depois que a aba **View** roda
+  "Inspecionar View Atual" pelo menos uma vez na página atual (ver nota
+  na seção de funcionalidades acima).
 - **Registro atual / OWL**: o Odoo não expõe uma API pública estável
   para "o registro em tela". `content/inject.js` usa heurísticas sobre
   `odoo.__WOWL_DEBUG__` (disponível apenas com `?debug=1` ativo) que
